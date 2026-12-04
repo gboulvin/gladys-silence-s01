@@ -3,177 +3,408 @@
   "type": "device",
   "name": "Silence S01",
   "description": {
-    "en": "Scooters électriques Silence",
-    "fr": "Intégration Silence S01 pour Gladys Assistant.",
-    "de": "Silence S01-Integration für Gladys Assistant.",
-    "es": "Integración de Silence S01 para Gladys Assistant."
+    "en": "Monitor your Silence S01 electric scooter: battery, range, charge, alarm",
+    "fr": "Suivez votre scooter électrique Silence S01 : batterie, autonomie, charge, alarme",
+    "de": "Silence S01 E-Roller überwachen: Akku, Reichweite, Ladung, Alarm",
+    "es": "Controla tu scooter eléctrico Silence S01: batería, autonomía, carga, alarma"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-silence-s01:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-silence-s01/main/cover.png",
   "categories": ["vehicles"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Silence account",
+        "fr": "Compte Silence",
+        "de": "Silence-Konto",
+        "es": "Cuenta Silence"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account of the Silence app. The integration only reads your scooter data; it never sends a command.",
+        "fr": "Connectez-vous avec le compte de l'application Silence. L'intégration lit seulement les données du scooter, elle n'envoie aucune commande.",
+        "de": "Melde dich mit dem Konto der Silence-App an. Die Integration liest nur Rollerdaten und sendet keine Befehle.",
+        "es": "Inicia sesión con la cuenta de la app Silence. La integración solo lee los datos del scooter, no envía órdenes."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/lorenzo-deluca/homeassistant-silence",
+          "label": {
+            "en": "Where to find the API key",
+            "fr": "Où trouver la clé d'API",
+            "de": "Wo man den API-Schlüssel findet",
+            "es": "Dónde encontrar la clave de API"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "E-mail of your Silence account.",
+        "fr": "E-mail de votre compte Silence.",
+        "de": "E-Mail deines Silence-Kontos.",
+        "es": "Correo de tu cuenta Silence."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Password of your Silence account.",
+        "fr": "Mot de passe de votre compte Silence.",
+        "de": "Passwort deines Silence-Kontos.",
+        "es": "Contraseña de tu cuenta Silence."
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "App API key",
+        "fr": "Clé d'API de l'application",
+        "de": "API-Schlüssel der App",
+        "es": "Clave de API de la app"
+      },
+      "description": {
+        "en": "Public Firebase key embedded in the Silence app (see the documentation).",
+        "fr": "Clé Firebase publique intégrée à l'application Silence (voir la documentation).",
+        "de": "Öffentlicher Firebase-Schlüssel der Silence-App (siehe Dokumentation).",
+        "es": "Clave Firebase pública incluida en la app Silence (ver la documentación)."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "low_battery_threshold",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwachen Akku (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "Below this level the “Battery low” trigger fires.",
+        "fr": "Sous ce niveau, le déclencheur « Batterie faible » se déclenche.",
+        "de": "Unter diesem Wert löst der Auslöser „Akku schwach“ aus.",
+        "es": "Por debajo de este nivel se activa el disparador «Batería baja»."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 100
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_login",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "charge_started",
+      "label": {
+        "en": "Charging started",
+        "fr": "Charge démarrée",
+        "de": "Ladevorgang gestartet",
+        "es": "Carga iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The scooter has just been plugged in and is charging.",
+        "fr": "Le scooter vient d'être branché et se recharge.",
+        "de": "Der Roller wurde angesteckt und lädt.",
+        "es": "El scooter se ha enchufado y está cargando."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Scooter",
+            "fr": "Scooter",
+            "de": "Roller",
+            "es": "Scooter"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "charge_finished",
+      "label": {
+        "en": "Charging finished",
+        "fr": "Charge terminée",
+        "de": "Ladevorgang beendet",
+        "es": "Carga terminada"
+      },
+      "description": {
+        "en": "The scooter stopped charging.",
+        "fr": "Le scooter a cessé de se recharger.",
+        "de": "Der Roller lädt nicht mehr.",
+        "es": "El scooter ha dejado de cargar."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Scooter",
+            "fr": "Scooter",
+            "de": "Roller",
+            "es": "Scooter"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_triggered",
+      "label": {
+        "en": "Alarm triggered",
+        "fr": "Alarme déclenchée",
+        "de": "Alarm ausgelöst",
+        "es": "Alarma activada"
+      },
+      "description": {
+        "en": "The anti-theft alarm of the scooter went off.",
+        "fr": "L'alarme antivol du scooter s'est déclenchée.",
+        "de": "Die Diebstahlalarmanlage des Rollers wurde ausgelöst.",
+        "es": "La alarma antirrobo del scooter ha saltado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Scooter",
+            "fr": "Scooter",
+            "de": "Roller",
+            "es": "Scooter"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "latitude",
+          "type": "number",
+          "label": {
+            "en": "Latitude",
+            "fr": "Latitude",
+            "de": "Breitengrad",
+            "es": "Latitud"
+          }
+        },
+        {
+          "key": "longitude",
+          "type": "number",
+          "label": {
+            "en": "Longitude",
+            "fr": "Longitude",
+            "de": "Längengrad",
+            "es": "Longitud"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "Battery low",
+        "fr": "Batterie faible",
+        "de": "Akku schwach",
+        "es": "Batería baja"
+      },
+      "description": {
+        "en": "The battery fell under the configured threshold.",
+        "fr": "La batterie est passée sous le seuil configuré.",
+        "de": "Der Akku ist unter die eingestellte Schwelle gefallen.",
+        "es": "La batería ha bajado del umbral configurado."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Scooter",
+            "fr": "Scooter",
+            "de": "Roller",
+            "es": "Scooter"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_scooter",
+      "label": {
+        "en": "Refresh the scooter",
+        "fr": "Actualiser le scooter",
+        "de": "Roller aktualisieren",
+        "es": "Actualizar el scooter"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the Silence cloud now and return the fresh figures.",
+        "fr": "Lit le cloud Silence maintenant et renvoie les valeurs à jour.",
+        "de": "Liest die Silence-Cloud jetzt und liefert aktuelle Werte.",
+        "es": "Lee la nube Silence ahora y devuelve los valores actuales."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Scooter",
+            "fr": "Scooter",
+            "de": "Roller",
+            "es": "Scooter"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        },
+        {
+          "key": "range_km",
+          "type": "number",
+          "label": {
+            "en": "Range (km)",
+            "fr": "Autonomie (km)",
+            "de": "Reichweite (km)",
+            "es": "Autonomía (km)"
+          }
+        },
+        {
+          "key": "charging",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Charging",
+            "fr": "En charge",
+            "de": "Lädt",
+            "es": "Cargando"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "scooter_status",
+      "label": {
+        "en": "Scooter status",
+        "fr": "État du scooter",
+        "de": "Roller-Status",
+        "es": "Estado del scooter"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Battery, range, odometer, status, alarm and last position.",
+        "fr": "Batterie, autonomie, compteur, état, alarme et dernière position.",
+        "de": "Akku, Reichweite, Kilometerstand, Status, Alarm und letzte Position.",
+        "es": "Batería, autonomía, cuentakilómetros, estado, alarma y última posición."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 30
     }
   ]
 }

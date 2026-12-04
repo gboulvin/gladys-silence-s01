@@ -1,21 +1,23 @@
 # Silence S01
 
-Intégration Silence S01 pour Gladys Assistant.
+Suivez votre scooter électrique Silence S01 dans Gladys Assistant.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Silence S01** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes, cherchez **Silence S01** et cliquez sur **Installer**.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Renseignez l'e-mail et le mot de passe de votre compte de l'application Silence, ainsi que la **clé d'API de l'application** : la clé Firebase publique intégrée à l'application Silence, publiée par le projet communautaire [homeassistant-silence](https://github.com/lorenzo-deluca/homeassistant-silence). Utilisez **Tester la connexion**, puis enregistrez. L'intégration est en lecture seule : elle n'envoie jamais de commande au scooter et n'est pas affiliée à Silence.
 
-## Utilisation
+## Appareils
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Un appareil par scooter : niveau de batterie, autonomie, température de la batterie, compteur kilométrique, vitesse, charge, alarme et état. Ajoutez-le depuis la découverte. Le cloud est lu toutes les 5 minutes par défaut (1 minute minimum).
+
+## Scènes et tableaux de bord
+
+Déclencheurs : _Charge démarrée_, _Charge terminée_, _Alarme déclenchée_, _Batterie faible_ (seuil dans la configuration). Action : _Actualiser le scooter_, qui renvoie niveau de batterie, autonomie et charge. Widget : _État du scooter_ (batterie, autonomie, compteur, état, alarme, dernière position, bouton d'actualisation) pour le premier scooter du compte.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-silence-s01/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-silence-s01/issues).

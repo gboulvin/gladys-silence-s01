@@ -12,6 +12,14 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Silence S01 integration, created from the Gladys JavaScript template.
+- Silence S01 integration: one read-only device per scooter (battery level, range, battery temperature, odometer, speed, charging, alarm, status), read from the Silence Connected cloud.
+- Scene triggers: charging started, charging finished, alarm triggered, battery low.
+- Scene action: refresh the scooter.
+- Dashboard widget: scooter status.
+- Documentation and manifest in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The template demo devices, weather provider and their tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-silence-s01/commits/main
