@@ -16,7 +16,7 @@ Ein Gerät pro Roller: Akkustand, Reichweite, Akkutemperatur, Kilometerstand, Ge
 
 ## Szenen und Dashboards
 
-Auslöser: *Ladevorgang gestartet*, *Ladevorgang beendet*, *Alarm ausgelöst*, *Akku schwach* (Schwelle in den Einstellungen). Aktion: *Roller aktualisieren*, liefert Akkustand, Reichweite und Ladezustand. Widget: *Roller-Status* (Akku, Reichweite, Kilometerstand, Status, Alarm, letzte Position, Aktualisieren-Taste) für den ersten Roller des Kontos.
+Auslöser: _Ladevorgang gestartet_, _Ladevorgang beendet_, _Alarm ausgelöst_, _Akku schwach_ (Schwelle in den Einstellungen). Aktion: _Roller aktualisieren_, liefert Akkustand, Reichweite und Ladezustand. Widget: _Roller-Status_ (Akku, Reichweite, Kilometerstand, Status, Alarm, letzte Position, Aktualisieren-Taste) für den ersten Roller des Kontos.
 
 ## Hilfe
 

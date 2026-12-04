@@ -16,7 +16,7 @@ Un dispositivo por scooter: nivel de batería, autonomía, temperatura de la bat
 
 ## Escenas y paneles
 
-Disparadores: *Carga iniciada*, *Carga terminada*, *Alarma activada*, *Batería baja* (umbral en la configuración). Acción: *Actualizar el scooter*, que devuelve nivel de batería, autonomía y carga. Widget: *Estado del scooter* (batería, autonomía, cuentakilómetros, estado, alarma, última posición, botón de actualizar) para el primer scooter de la cuenta.
+Disparadores: _Carga iniciada_, _Carga terminada_, _Alarma activada_, _Batería baja_ (umbral en la configuración). Acción: _Actualizar el scooter_, que devuelve nivel de batería, autonomía y carga. Widget: _Estado del scooter_ (batería, autonomía, cuentakilómetros, estado, alarma, última posición, botón de actualizar) para el primer scooter de la cuenta.
 
 ## Ayuda
 

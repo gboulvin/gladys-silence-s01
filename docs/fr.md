@@ -16,7 +16,7 @@ Un appareil par scooter : niveau de batterie, autonomie, température de la batt
 
 ## Scènes et tableaux de bord
 
-Déclencheurs : *Charge démarrée*, *Charge terminée*, *Alarme déclenchée*, *Batterie faible* (seuil dans la configuration). Action : *Actualiser le scooter*, qui renvoie niveau de batterie, autonomie et charge. Widget : *État du scooter* (batterie, autonomie, compteur, état, alarme, dernière position, bouton d'actualisation) pour le premier scooter du compte.
+Déclencheurs : _Charge démarrée_, _Charge terminée_, _Alarme déclenchée_, _Batterie faible_ (seuil dans la configuration). Action : _Actualiser le scooter_, qui renvoie niveau de batterie, autonomie et charge. Widget : _État du scooter_ (batterie, autonomie, compteur, état, alarme, dernière position, bouton d'actualisation) pour le premier scooter du compte.
 
 ## Aide
 

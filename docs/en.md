@@ -16,7 +16,7 @@ One device per scooter: battery level, range, battery temperature, odometer, spe
 
 ## Scenes and dashboards
 
-Triggers: *Charging started*, *Charging finished*, *Alarm triggered*, *Battery low* (threshold in the settings). Action: *Refresh the scooter*, which returns battery level, range and charging. Widget: *Scooter status* (battery, range, odometer, status, alarm, last position, refresh button) for the first scooter of the account.
+Triggers: _Charging started_, _Charging finished_, _Alarm triggered_, _Battery low_ (threshold in the settings). Action: _Refresh the scooter_, which returns battery level, range and charging. Widget: _Scooter status_ (battery, range, odometer, status, alarm, last position, refresh button) for the first scooter of the account.
 
 ## Help
 
