@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - Silence S01 integration: one read-only device per scooter (battery level, range, battery temperature, odometer, speed, charging, alarm, status), read from the Silence Connected cloud.
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider and their tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-silence-s01/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-silence-s01/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-silence-s01/releases/tag/v1.1.0
